@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/scripts/001_create_user_table.SQL
+  - include:
+      file: db/changelog/scripts/002_add_email_to_user.SQL
+  - include:
+      file: db/changelog/scripts/003_user_change_column_names.SQL
+  - include:
+      file: db/changelog/scripts/004_add_password_to_user.SQL
