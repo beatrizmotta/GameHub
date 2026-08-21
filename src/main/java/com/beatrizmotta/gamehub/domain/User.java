@@ -2,7 +2,6 @@ package com.beatrizmotta.gamehub.domain;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
@@ -11,7 +10,6 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
@@ -43,9 +41,12 @@ public class User implements UserDetails {
     @CreatedDate
     private LocalDateTime createdAt;
 
-    @Column(nullable = false, updatable = true)
+    @Column(nullable = false)
     @LastModifiedDate
     private LocalDateTime lastUpdatedAt;
+
+    @Column()
+    private boolean isVerified;
 
     public User(String name, String email, String password) {
         this.name = name;
@@ -53,6 +54,15 @@ public class User implements UserDetails {
         this.password = password;
         this.createdAt = LocalDateTime.now();
         this.lastUpdatedAt = LocalDateTime.now();
+        this.isVerified = false;
+    }
+
+    public void markAsVerified() {
+        this.isVerified = true;
+    }
+
+    public void changePassword(String password) {
+        this.password = password;
     }
 
     @Override

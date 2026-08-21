@@ -7,3 +7,11 @@ databaseChangeLog:
       file: db/changelog/scripts/003_user_change_column_names.SQL
   - include:
       file: db/changelog/scripts/004_add_password_to_user.SQL
+  - include:
+      file: db/changelog/scripts/005_add_verification_token_table.SQL
+  - include:
+      file: db/changelog/scripts/006_add_is_verified_to_user.SQL
+  - include:
+      file: db/changelog/scripts/007_remove_created_date_verification_token.SQL
+  - include:
+      file: db/changelog/scripts/008_add_token_type.SQL
